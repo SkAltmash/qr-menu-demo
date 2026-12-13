@@ -3,6 +3,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/anton/latin.css";
 import "./globals.css";
+import { Splash } from "./splash";
 
 export const metadata: Metadata = {
   title: "Bun Club | Table Menu",
@@ -10,5 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <Splash />
+        {children}
+      </body>
+    </html>
+  );
 }
