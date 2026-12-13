@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import {
-  Check, Flame, Heart, Plus, QrCode, ReceiptText, Search, ShoppingBag,
+  ArrowUpRight, Check, Flame, Heart, Plus, QrCode, ReceiptText, Search, ShoppingBag,
   SlidersHorizontal, Star, Utensils, X,
 } from "lucide-react";
 import { CategoryIcon, OfferArt } from "./art";
@@ -192,8 +192,20 @@ export default function Home() {
       </> : favourites && !saved.length
         ? <Empty icon={<Heart/>} message="Tap a heart to save your favourites" reset={() => browse()}/>
         : <Empty icon={<Search/>} message="No matching dishes" reset={() => browse(favourites)} label="Clear filters"/>}
-      <footer>Bun Club · Demo menu <button onClick={() => setPanel("table")}><QrCode size={16}/> Table QR</button></footer>
     </main>
+    <footer className={count ? "with-cart" : undefined}>
+      <div className="container footer-inner">
+        <div className="footer-brand">
+          <Image src="/bun.svg" alt="" width={45} height={42} unoptimized/>
+          <div>Bun Club<small>Demo menu</small></div>
+        </div>
+        <button onClick={() => setPanel("table")}><QrCode size={18}/> Table QR</button>
+        <a className="footer-credit" href="https://zaref.in/" target="_blank" rel="noopener noreferrer">
+          <strong><em>Architected by</em> Zaref Technology</strong>
+          <ArrowUpRight size={17} aria-hidden="true"/>
+        </a>
+      </div>
+    </footer>
     {count > 0 && <button className="view-cart" onClick={() => setPanel("cart")}>
       <span><ShoppingBag size={19}/>{count} {count === 1 ? "item" : "items"}</span> View cart · ₹{total(cart)}
     </button>}
